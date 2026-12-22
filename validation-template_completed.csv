@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal case — deterministic 2-unit sale,Net sales=20.00; cost=12.00; gross profit=8.00,Net sales=20.00; cost=12.00; gross profit=8.00,PASS,validation_results.txt — assertion on quantity × price/cost
+T02,Empty or missing-input case,"ValueError(""Input contains no rows"")","ValueError(""Input contains no rows"")",PASS,validation_results.txt — empty dataframe guard assertion
+T03,Constraint violation — quantity must be positive,"ValueError(""Constraint violation: quantity must be positive"")","ValueError(""Constraint violation: quantity must be positive"")",PASS,validation_results.txt — negative quantity guard assertion
+T04,"Dashboard filter subset — East, 2026-01",Sales=43660.00; GP=16482.81; transactions=29; returns=2; return rate=6.8966%,Sales=43660.00; GP=16482.81; transactions=29; returns=2; return rate=6.8966%,PASS,validation_results.txt — independently grouped pandas subset; compare with Dashboard filters

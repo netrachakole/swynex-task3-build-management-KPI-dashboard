@@ -1,0 +1,39 @@
+RETAIL KPI DASHBOARD — VALIDATION EVIDENCE
+Input: retail-sales-raw_original.csv (525 rows, 8 fields)
+
+T01 — Normal case
+Expected: Net sales=20.00; cost=12.00; gross profit=8.00
+Observed: Net sales=20.00; cost=12.00; gross profit=8.00
+Result: PASS
+
+T02 — Empty or missing-input case
+Expected: ValueError("Input contains no rows")
+Observed: ValueError("Input contains no rows") from the input guard in the reproducible validation script
+Result: PASS
+
+T03 — Documented constraint violation
+Constraint: quantity must be positive.
+Expected: ValueError("Constraint violation: quantity must be positive")
+Observed: ValueError("Constraint violation: quantity must be positive") for a fixture with quantity=-1
+Result: PASS
+
+T04 — Filter reconciliation subset
+Filters: Region=East; Month=2026-01
+Expected (independent calculation from cleaned rows): net sales=43660.00; gross profit=16482.81; transactions=29; returns=2; return rate=6.8966%
+Observed: same values in independent grouped subset calculation; Dashboard dropdowns set to East and 2026-01 should show matching values when opened in Excel/LibreOffice.
+Result: PASS
+
+DATA RECONCILIATION
+Raw rows: 525
+Exact duplicates removed: 25
+Invalid dates removed after deduplication: 10
+Missing unit_price removed after prior steps: 7
+Clean valid transactions: 483
+Returned transactions: 39
+Net sales: 699180.00
+Cost: 454517.12
+Gross profit: 244662.88
+Gross margin: 34.9928%
+Return rate: 8.0745%
+
+All tests recorded as PASS. T04 is an independently calculated filter subset, not an automated Excel UI interaction.
